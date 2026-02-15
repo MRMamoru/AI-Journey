@@ -1,0 +1,474 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Journey Portfolio</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;500;700&family=Fira+Code:wght@400&display=swap" rel="stylesheet">
+    <style>
+        /* Основные стили и сброс настроек */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        html {
+            scroll-behavior: smooth;
+        }
+        body {
+            font-family: 'Inter', sans-serif;
+            background: #0f0f0f;
+            color: white;
+            overflow-x: hidden;
+            line-height: 1.6;
+        }
+        
+        /* Индикатор прокрутки сверху */
+        #scroll-progress {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 0%;
+            height: 3px;
+            background: linear-gradient(90deg, #00ffc8, #00aaff);
+            z-index: 1000;
+        }
+
+        /* Динамический фон */
+        body::before {
+            content: "";
+            position: fixed;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle at 30% 30%, #1f1f1f, #0f0f0f);
+            animation: moveBg 15s infinite alternate ease-in-out;
+            z-index: -2;
+        }
+        @keyframes moveBg {
+            0% { transform: translate(0,0); }
+            100% { transform: translate(-10%, -10%); }
+        }
+
+        /* Светящийся эффект под курсором */
+        .cursor-glow {
+            position: fixed;
+            width: 400px;
+            height: 400px;
+            background: radial-gradient(circle, rgba(0,255,200,0.1), transparent 70%);
+            pointer-events: none;
+            transform: translate(-50%, -50%);
+            z-index: -1;
+            transition: width 0.3s, height 0.3s;
+        }
+
+        /* Секция приветствия (Hero) */
+        .hero {
+            height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            padding: 20px;
+        }
+        .hero h1 {
+            font-size: clamp(40px, 8vw, 80px);
+            margin-bottom: 20px;
+            background: linear-gradient(90deg, #00ffc8, #00aaff);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            animation: fadeInDown 1.5s ease forwards;
+        }
+        .hero p {
+            font-size: clamp(18px, 2vw, 24px);
+            color: #aaa;
+            margin-bottom: 40px;
+            max-width: 600px;
+            opacity: 0;
+            animation: fadeInUp 1.5s ease forwards 0.5s;
+        }
+
+        /* Стек технологий */
+        .tech-stack {
+            display: flex;
+            gap: 15px;
+            flex-wrap: wrap;
+            justify-content: center;
+            margin-bottom: 40px;
+            opacity: 0;
+            animation: fadeInUp 1.5s ease forwards 0.8s;
+        }
+        .tech-badge {
+            font-family: 'Fira Code', monospace;
+            font-size: 13px;
+            padding: 5px 12px;
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 6px;
+            color: #00ffc8;
+        }
+
+        @keyframes fadeInDown {
+            from { opacity: 0; transform: translateY(-30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        @keyframes fadeInUp {
+            from { opacity: 0; transform: translateY(30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* Контейнер для контента */
+        .container {
+            max-width: 1100px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+        .section-title {
+            font-size: 32px;
+            color: #00ffc8;
+            margin-bottom: 40px;
+            text-align: center;
+            letter-spacing: 1px;
+        }
+
+        /* Сетка проектов */
+        .projects-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 30px;
+            margin-bottom: 100px;
+        }
+
+        /* Карточки проектов */
+        .project-card {
+            background: rgba(255, 255, 255, 0.02);
+            backdrop-filter: blur(15px);
+            -webkit-backdrop-filter: blur(15px);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            border-radius: 24px;
+            padding: 40px;
+            transition: all 0.5s cubic-bezier(0.23, 1, 0.32, 1);
+            opacity: 0;
+            transform: translateY(40px);
+            display: flex;
+            flex-direction: column;
+            position: relative;
+            overflow: hidden;
+        }
+        .project-card.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+        .project-card:hover {
+            transform: translateY(-12px);
+            border-color: rgba(0, 255, 200, 0.3);
+            background: rgba(255, 255, 255, 0.05);
+            box-shadow: 0 20px 40px rgba(0, 255, 200, 0.1);
+        }
+
+        /* Иконка */
+        .spinning-icon {
+            position: absolute;
+            top: 35px;
+            right: 35px;
+            width: 40px;
+            height: 40px;
+            fill: #00ffc8;
+            opacity: 0.6;
+            transition: transform 0.8s ease-in-out;
+        }
+        .project-card:hover .spinning-icon {
+            transform: rotate(360deg) scale(1.2);
+            opacity: 1;
+        }
+
+        /* Статус-теги */
+        .status-tag {
+            align-self: flex-start;
+            padding: 6px 14px;
+            border-radius: 100px;
+            font-size: 11px;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-bottom: 12px;
+        }
+        .status-debug {
+            background: rgba(255, 170, 0, 0.1);
+            color: #ffaa00;
+            border: 1px solid rgba(255, 170, 0, 0.2);
+        }
+        .status-active {
+            background: rgba(0, 255, 200, 0.1);
+            color: #00ffc8;
+            border: 1px solid rgba(0, 255, 200, 0.2);
+        }
+
+        /* Эффект печатающегося текста в терминале */
+        .terminal-text {
+            font-family: 'Fira Code', monospace;
+            font-size: 12px;
+            color: #ffaa00;
+            margin-bottom: 20px;
+            height: 18px;
+            display: flex;
+            align-items: center;
+        }
+        .terminal-text::after {
+            content: "";
+            width: 8px;
+            height: 15px;
+            background: #ffaa00;
+            margin-left: 5px;
+            animation: blink 1s infinite;
+        }
+        @keyframes blink {
+            50% { opacity: 0; }
+        }
+
+        .project-card h3 {
+            font-size: 24px;
+            color: #fff;
+            margin-bottom: 15px;
+        }
+        .project-card p {
+            color: #aaa;
+            font-size: 15px;
+            line-height: 1.7;
+            margin-bottom: 15px;
+        }
+        
+        /* Компактные теги внутри карточки */
+        .project-tags {
+            display: flex;
+            gap: 8px;
+            flex-wrap: wrap;
+            margin-top: auto;
+            padding-top: 20px;
+        }
+        .tag-small {
+            font-size: 10px;
+            color: #666;
+            border: 1px solid #333;
+            padding: 2px 8px;
+            border-radius: 4px;
+            text-transform: uppercase;
+        }
+
+        /* Кнопки */
+        .button {
+            display: inline-block;
+            padding: 16px 36px;
+            border-radius: 14px;
+            background: linear-gradient(90deg, #00ffc8, #00aaff);
+            color: #000;
+            text-decoration: none;
+            font-weight: 700;
+            transition: transform 0.2s ease-out, box-shadow 0.4s ease;
+            text-align: center;
+            border: none;
+            cursor: pointer;
+        }
+        .button:hover {
+            box-shadow: 0 0 30px rgba(0, 255, 200, 0.5);
+        }
+
+        /* Футер */
+        footer {
+            padding: 120px 20px;
+            text-align: center;
+            background: linear-gradient(to top, rgba(0, 255, 200, 0.03), transparent);
+        }
+
+        /* Адаптация под мобильные устройства */
+        @media (max-width: 768px) {
+            .projects-grid {
+                grid-template-columns: 1fr;
+            }
+            .hero h1 { font-size: 48px; }
+            .cursor-glow { display: none; }
+            .project-card { padding: 30px; }
+            .spinning-icon { width: 30px; height: 30px; top: 25px; right: 25px; }
+        }
+    </style>
+</head>
+<body>
+    <div id="scroll-progress"></div>
+    <div class="cursor-glow" id="glow"></div>
+
+    <!-- Заголовок и приветствие -->
+    <header class="hero">
+        <h1>AI Journey</h1>
+        <p>Тестирую возможности. Создаю решения. Применяю нейросети для реальной жизни.</p>
+        
+        <div class="tech-stack">
+            <span class="tech-badge">Python</span>
+            <span class="tech-badge">LLM Prompting</span>
+            <span class="tech-badge">SQLite</span>
+            <span class="tech-badge">API Integration</span>
+            <span class="tech-badge">UI/UX</span>
+        </div>
+
+        <!-- СЮДА ССЫЛКУ: target="_blank" открывает в новом окне -->
+        <a href="https://t.me/alex_process" target="_blank" rel="noopener noreferrer" class="button magnetic">Связаться со мной</a>
+    </header>
+
+    <main class="container">
+        <!-- Блок проектов -->
+        <section id="projects">
+            <h2 class="section-title">Мои разработки</h2>
+            <div class="projects-grid">
+                
+                <!-- Проект 1: Finance Vision Bot -->
+                <article class="project-card">
+                    <span class="status-tag status-debug">In Debug</span>
+                    <div class="terminal-text" id="terminal-vision"></div>
+                    <h3>Finance Vision Bot</h3>
+                    <p>Интеллектуальная система управления капиталом. В основе лежит модуль компьютерного зрения для мгновенного анализа чеков и автоматизации учета расходов.</p>
+                    <div class="project-tags">
+                        <span class="tag-small">Computer Vision</span>
+                        <span class="tag-small">OCR</span>
+                    </div>
+                </article>
+
+                <!-- Проект 2: AgroControl AI -->
+                <article class="project-card">
+                    <svg class="spinning-icon" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M17,8C8,10 5.9,16.17 3.82,21.34L5.71,22L6.66,19.7C7.14,19.87 7.64,20 8.12,20C13.45,20 17.83,15.62 17.83,10.29C17.83,9.5 17.74,8.73 17.56,8H17M8.27,18C4.53,18 1.5,14.97 1.5,11.24C1.5,11 1.5,10.75 1.54,10.5C2,7.27 4.4,4.5 9,3C16.15,1 19,5 20,9C21,13 18.15,21 8.27,18Z"/>
+                    </svg>
+                    
+                    <span class="status-tag status-active">Active</span>
+                    <h3>AgroControl AI</h3>
+                    <p>Цифровая экосистема для малых фермерских хозяйств. Система автоматизирует отчетность по сбору продукции и финансовой эффективности, полностью заменяя ручные журналы учета на аналитический дашборд.</p>
+                    <div class="project-tags">
+                        <span class="tag-small">Python</span>
+                        <span class="tag-small">SQLite</span>
+                        <span class="tag-small">Data Analytics</span>
+                    </div>
+                </article>
+
+            </div>
+        </section>
+
+        <!-- Манифест/Подход -->
+        <section style="margin-bottom: 120px; text-align: center;">
+            <div class="project-card visible" style="opacity: 1; transform: none; max-width: 900px; margin: 0 auto; border: 1px solid rgba(0, 255, 200, 0.1);">
+                <h2 style="color: #00ffc8; margin-bottom: 20px;">Мой подход</h2>
+                <p style="font-size: 18px; color: #fff;">Я верю, что будущее за гибридными решениями. Использую мощь AI для автоматизации рутины, оставляя творчество человеку.</p>
+            </div>
+        </section>
+    </main>
+
+    <!-- Подвал сайта -->
+    <footer>
+        <h2 style="margin-bottom: 40px; font-size: clamp(24px, 4vw, 36px);">Наблюдайте за прогрессом в прямом эфире</h2>
+        <div style="display: flex; gap: 20px; justify-content: center; align-items: center; flex-wrap: wrap;">
+            
+            <!-- СЮДА ССЫЛКУ: target="_blank" -->
+            <a href="https://t.me/osvaivayu_ai" target="_blank" rel="noopener noreferrer" class="button magnetic">Telegram канал</a>
+            
+            <!-- СЮДА ССЫЛКУ: target="_blank" -->
+            <a href="https://github.com/MRMamoru" target="_blank" rel="noopener noreferrer" class="button magnetic" style="background: rgba(255,255,255,0.05); color: white; border: 1px solid rgba(255,255,255,0.1);">GitHub</a>
+            
+        </div>
+        <p style="margin-top: 60px; color: #444; font-size: 13px; letter-spacing: 1px;">&copy; 2024 AI JOURNEY PORTFOLIO</p>
+    </footer>
+
+    <script>
+        const isTouchDevice = 'ontouchstart' in window || navigator.maxTouchPoints > 0;
+        const glow = document.getElementById("glow");
+        const scrollProgress = document.getElementById("scroll-progress");
+
+        window.addEventListener("scroll", () => {
+            const winScroll = document.body.scrollTop || document.documentElement.scrollTop;
+            const height = document.documentElement.scrollHeight - document.documentElement.clientHeight;
+            const scrolled = (winScroll / height) * 100;
+            scrollProgress.style.width = scrolled + "%";
+        });
+
+        if (!isTouchDevice) {
+            document.addEventListener("mousemove", e => {
+                const x = e.clientX;
+                const y = e.clientY;
+                requestAnimationFrame(() => {
+                    if (glow) {
+                        glow.style.left = x + "px";
+                        glow.style.top = y + "px";
+                    }
+                });
+            });
+
+            document.querySelectorAll('.magnetic').forEach(btn => {
+                btn.addEventListener('mousemove', (e) => {
+                    const rect = btn.getBoundingClientRect();
+                    const x = e.clientX - rect.left - rect.width / 2;
+                    const y = e.clientY - rect.top - rect.height / 2;
+                    btn.style.transform = `translate(${x * 0.3}px, ${y * 0.5}px)`;
+                });
+                btn.addEventListener('mouseleave', () => {
+                    btn.style.transform = `translate(0px, 0px)`;
+                });
+            });
+        }
+
+        const observerOptions = {
+            threshold: isTouchDevice ? 0.05 : 0.15,
+            rootMargin: "0px 0px -50px 0px"
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add("visible");
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll(".project-card").forEach(card => {
+            observer.observe(card);
+        });
+
+        const terminalElement = document.getElementById('terminal-vision');
+        const phrases = [
+            "Scanning QR...",
+            "Error: Bad lighting...",
+            "Retrying...",
+            "Accuracy check: 84%...",
+            "Optimizing weights..."
+        ];
+        let phraseIdx = 0;
+        let charIdx = 0;
+        let isDeleting = false;
+
+        function typeEffect() {
+            if(!terminalElement) return;
+            const currentPhrase = phrases[phraseIdx];
+            
+            if (isDeleting) {
+                terminalElement.textContent = currentPhrase.substring(0, charIdx - 1);
+                charIdx--;
+            } else {
+                terminalElement.textContent = currentPhrase.substring(0, charIdx + 1);
+                charIdx++;
+            }
+
+            let typeSpeed = isDeleting ? 50 : 100;
+
+            if (!isDeleting && charIdx === currentPhrase.length) {
+                isDeleting = true;
+                typeSpeed = 2000;
+            } else if (isDeleting && charIdx === 0) {
+                isDeleting = false;
+                phraseIdx = (phraseIdx + 1) % phrases.length;
+                typeSpeed = 500;
+            }
+
+            setTimeout(typeEffect, typeSpeed);
+        }
+
+        window.onload = () => {
+            typeEffect();
+        };
+    </script>
+</body>
+</html>
