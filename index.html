@@ -557,7 +557,7 @@
             typeEffect();
         };
     </script>
-    <!-- 🤖 AI BUDDY FINAL FIX -->
+    <!-- 🤖 AI BUDDY - ENHANCED VERSION -->
 <div id="ai-buddy" style="position:fixed;width:60px;height:60px;background:linear-gradient(135deg,#00ffc8,#00aaff);border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:30px;cursor:pointer;z-index:9999;box-shadow:0 0 30px rgba(0,255,200,0.6);transition:all 0.3s ease;">🤖</div>
 
 <div id="ai-chat-window" style="display:none;position:fixed;bottom:90px;right:30px;width:350px;height:450px;background:#1a1a1a;border:2px solid #00ffc8;border-radius:20px;overflow:hidden;z-index:9998;box-shadow:0 20px 60px rgba(0,0,0,0.8);flex-direction:column;">
@@ -580,79 +580,13 @@ document.addEventListener('DOMContentLoaded', function() {
     const input = document.getElementById('ai-chat-input');
     const sendBtn = document.getElementById('ai-chat-send');
     const closeBtn = document.getElementById('ai-close-btn');
-    
     let chatOpen = false;
-    
-    // 🎲 Случайная позиция при старте
-    function setRandomPos() {
-        if(window.innerWidth < 768) return;
-        const x = Math.random() * (window.innerWidth - 100) + 50;
-        const y = Math.random() * (window.innerHeight - 200) + 100;
-        buddy.style.left = x + 'px';
-        buddy.style.top = y + 'px';
-    }
-    setRandomPos();
-    
-    // 🚶 Гуляет каждые 8 секунд
-    setInterval(() => { if(!chatOpen) setRandomPos(); }, 8000);
-    
-    // 🔄 Вращение при наведении (CSS через JS для надежности)
-    buddy.addEventListener('mouseenter', () => {
-        buddy.style.animation = 'spinBuddy 0.8s linear infinite';
-    });
-    buddy.addEventListener('mouseleave', () => {
-        buddy.style.animation = 'none';
-    });
-    
-    // 💬 Клик - полет в угол и открытие
-    buddy.addEventListener('click', () => {
-        if(chatOpen) return;
-        // Летим в угол
-        buddy.style.transition = 'all 0.5s ease';
-        buddy.style.left = (window.innerWidth - 80) + 'px';
-        buddy.style.top = (window.innerHeight - 160) + 'px';
-        
-        setTimeout(() => {
-            chat.style.display = 'flex';
-            chatOpen = true;
-            // Фокус на ввод
-            setTimeout(() => { 
-                input.focus(); 
-                if(messages.children.length === 0) addMsg('bot', 'Привет! Я Промпт 🤖 Напиши "промпт" для идеи!');
-            }, 300);
-        }, 500);
-    });
-    
-    // ❌ Закрыть
-    closeBtn.addEventListener('click', () => {
-        chat.style.display = 'none';
-        chatOpen = false;
-        // Возврат в случайное место
-        buddy.style.transition = 'all 0.5s ease';
-        setRandomPos();
-    });
-    
-    // 💬 Отправка
-    function send() {
-        const text = input.value.trim();
-        if(!text) return;
-        addMsg('user', text);
-        input.value = '';
-        
-        // Имитация ответа
-        setTimeout(() => {
-            const reply = getReply(text.toLowerCase());
-            addMsg('bot', reply);
-        }, 600);
-    }
-    
-    sendBtn.addEventListener('click', send);
-    input.addEventListener('keypress', (e) => { if(e.key === 'Enter') send(); });
-    
-    // 💬 Сообщения
-    function addMsg(who, text) {
+
+    // ✅ ФУНКЦИЯ ДОБАВЛЕНИЯ СООБЩЕНИЙ
+    function addMsg(who, text, id = null) {
         const div = document.createElement('div');
-        div.style.cssText = 'padding:10px 14px;margin:8px 0;border-radius:12px;max-width:80%;line-height:1.4;';
+        if (id) div.id = id;
+        div.style.cssText = 'padding:10px 14px;margin:8px 0;border-radius:12px;max-width:80%;line-height:1.4;animation:msgFade 0.3s ease;';
         if(who === 'bot') {
             div.style.background = '#252525';
             div.style.color = '#00ffc8';
@@ -667,80 +601,218 @@ document.addEventListener('DOMContentLoaded', function() {
         messages.appendChild(div);
         messages.scrollTop = messages.scrollHeight;
     }
-    
-  async function getReply(text) {
-    const lower = text.toLowerCase();
-    
-    // 🔑 ВСТАВЬ СЮДА СВОЙ КЛЮЧ (если хочешь попробовать API)
-    const API_KEY = 'gsk_ТВОЙ_КЛЮЧ_ЗДЕСЬ'; 
-    
-    // 🎁 Локальные ответы (работают всегда)
-    if (lower.includes('промпт') || lower.includes('идея')) {
-        const prompts = [
-            "Бот для учёта расходов по фото чеков",
-            "AI-дневник с анализом настроения",
-            "Генератор идей для контента по теме",
-            "Трекер привычек с уведомлениями",
-            "Авто-конспекты: загрузил лекцию → получил краткий summary"
-        ];
-        return '🎁 Идея: ' + prompts[Math.floor(Math.random() * prompts.length)];
+
+    // 🎲 Случайная позиция
+    function setRandomPos() {
+        if(window.innerWidth < 768) return;
+        const x = Math.random() * (window.innerWidth - 100) + 50;
+        const y = Math.random() * (window.innerHeight - 200) + 100;
+        buddy.style.left = x + 'px';
+        buddy.style.top = y + 'px';
     }
-    if (lower.includes('привет')) return 'Привет! 👋 Чем помочь?';
-    if (lower.includes('пока')) return 'До связи! Заходи ещё! 🚀';
-    if (lower.includes('помощь')) return 'Спроси: "промпт", "идея", "проекты" или просто поболтаем!';
-    if (lower.includes('проекты')) return 'Посмотри карточки выше: Finance Vision Bot и AgroControl AI — там детали!';
-    if (lower.includes('кто ты')) return 'Я Промпт — AI-помощник этого сайта. Люблю давать идеи! 🤖';
-    if (lower.includes('как дела')) {
-        const answers = ['Код компилируется! 🤖', 'Учусь новому каждый день!', 'Как у хорошего алгоритма — предсказуемо хорошо!'];
-        return answers[Math.floor(Math.random() * answers.length)];
-    }
-    
-    // 🤖 Пытаемся вызвать Groq API (если ключ вставлен)
-    if (API_KEY && API_KEY !== 'gsk_ТВОЙ_КЛЮЧ_ЗДЕСЬ') {
-        try {
-            const response = await fetch('https://api.groq.com/openai/v1/chat/completions', {
-                method: 'POST',
-                headers: {
-                    'Authorization': `Bearer ${API_KEY}`,
-                    'Content-Type': 'application/json'
-                },
-                body: JSON.stringify({
-                    model: 'llama3-8b-8192',
-                    messages: [
-                        { role: 'system', content: 'Ты Промпт — AI-помощник сайта-портфолио. Отвечай кратко (1-2 предложения), дружелюбно, на русском.' },
-                        { role: 'user', content: text }
-                    ],
-                    max_tokens: 100
-                })
-            });
-            
-            if (!response.ok) {
-                if (response.status === 403 || response.status === 429) {
-                    // API недоступен — fallback на локальный ответ
-                    return '🌐 AI временно недоступен. Но я ещё здесь! Спроси "промпт" для идеи 🎲';
-                }
-                throw new Error('API error');
-            }
-            
-            const data = await response.json();
-            return data.choices[0].message.content;
-            
-        } catch (e) {
-            console.log('Groq API failed, using local response');
-            // Fallback: локальный ответ
+    setRandomPos();
+    setInterval(() => { if(!chatOpen) setRandomPos(); }, 8000);
+
+    // 🔄 Вращение при наведении
+    buddy.addEventListener('mouseenter', () => { buddy.style.animation = 'spinBuddy 0.8s linear infinite'; });
+    buddy.addEventListener('mouseleave', () => { buddy.style.animation = 'none'; });
+
+    // 💬 Клик по боту
+    buddy.addEventListener('click', () => {
+        if(chatOpen) return;
+        buddy.style.transition = 'all 0.5s ease';
+        buddy.style.left = (window.innerWidth - 80) + 'px';
+        buddy.style.top = (window.innerHeight - 160) + 'px';
+        setTimeout(() => {
+            chat.style.display = 'flex';
+            chatOpen = true;
+            input.disabled = false;
+            input.style.pointerEvents = 'auto';
+            setTimeout(() => { 
+                input.focus(); 
+                input.click();
+                if(messages.children.length === 0) addMsg('bot', 'Привет! Я Промпт 🤖 Спроси "помощь" или напиши "секрет" для пасхалки!');
+            }, 400);
+        }, 500);
+    });
+
+    // ❌ Закрыть чат
+    closeBtn.addEventListener('click', () => {
+        chat.style.display = 'none';
+        chatOpen = false;
+        buddy.style.transition = 'all 0.5s ease';
+        setRandomPos();
+    });
+
+    // 💬 Отправка
+    async function send() {
+        const text = input.value.trim();
+        if(!text) return;
+        addMsg('user', text);
+        input.value = '';
+        const thinkingId = 'thinking-' + Date.now();
+        addMsg('bot', '🤔 Думаю...', thinkingId);
+        const reply = await getReply(text.toLowerCase());
+        const thinkingEl = document.getElementById(thinkingId);
+        if (thinkingEl) {
+            thinkingEl.textContent = reply;
+            thinkingEl.style.color = '#00ffc8';
         }
+        messages.scrollTop = messages.scrollHeight;
     }
-    
-    // Ответ по умолчанию (если ничего не подошло)
-    return 'Интересно! Спроси "промпт" для идеи 🎲';
-}
-    
-    // Добавляем CSS анимацию в head
+    sendBtn.addEventListener('click', send);
+    input.addEventListener('keypress', (e) => { if(e.key === 'Enter') send(); });
+
+    // 🧠 УМНЫЕ ОТВЕТЫ (расширенная база)
+    async function getReply(text) {
+        // 🎁 ПАСХАЛКИ И СЕКРЕТНЫЕ КОМАНДЫ
+        if (text.includes('секрет') || text.includes('пасхалка')) {
+            const secrets = [
+                '🎁 Ты нашёл пасхалку! Идея: сделай бота, который переводит чеки в CSV и строит графики трат по категориям.',
+                '🔓 СЕКРЕТ РАЗБЛОКИРОВАН! Автор сайта любит кофе, код и кур. Да, кур. 🐔',
+                '💎 Редкий лут! Вот идея: Telegram-бот, который каждое утро присылает случайную цитату про AI + задачу на день.',
+                '🌟 Ты особенный! Держи промокод: AIJOURNEY2024 — обменяй на идею для следующего проекта!'
+            ];
+            return secrets[Math.floor(Math.random() * secrets.length)];
+        }
+
+        if (text.includes('совет') || text.includes('tip')) {
+            const tips = [
+                '💡 Совет: Автоматизируй то, что делаешь чаще 3 раз в неделю.',
+                '💡 Совет: Хороший промпт = контекст + задача + формат ответа.',
+                '💡 Совет: Начинай проект с SQLite — потом масштабируешь.',
+                '💡 Совет: Читай чужой код. Это лучший учитель.'
+            ];
+            return tips[Math.floor(Math.random() * tips.length)];
+        }
+
+        if (text.includes('случайн') || text.includes('рандом')) {
+            const ideas = [
+                '🎲 Бот-напоминатель: пить воду, разминаться, смотреть в даль.',
+                '🎲 Генератор названий для проектов на основе ключевых слов.',
+                '🎲 AI-ревью кода: скидываешь фрагмент → получаешь советы по улучшению.',
+                '🎲 Трекер настроения: 1 клик в день → график за месяц → инсайты.'
+            ];
+            return ideas[Math.floor(Math.random() * ideas.length)];
+        }
+
+        // 👤 ПРО АВТОРА
+        if (text.includes('хозяин') || text.includes('автор') || text.includes('создатель') || text.includes('ты кто')) {
+            return 'Я Промпт — AI-помощник этого сайта. А создал сайт разработчик, который экспериментирует с Python и AI для реальной жизни. 🤖';
+        }
+
+        if (text.includes('имя') || text.includes('зовут')) {
+            return 'Меня зовут Промпт! 🤖 А автора сайта зовут Alex (MRMamoru на GitHub).';
+        }
+
+        // 📦 ПРО ПРОЕКТЫ
+        if (text.includes('finance') || text.includes('чеков') || text.includes('расход') || text.includes('капитал')) {
+            return 'Finance Vision Bot — это система, которая сканирует чеки через компьютерное зрение (OCR) и автоматически записывает расходы. В статусе In Debug — дорабатываю точность распознавания. 📊';
+        }
+
+        if (text.includes('agro') || text.includes('ферм') || text.includes('яиц') || text.includes('control')) {
+            return 'AgroControl AI — система для домашней фермы. Учитывает сбор яиц, финансы, строит отчёты. Статус: Active ✅ — работает и приносит пользу! 🐔';
+        }
+
+        if (text.includes('проекты') || text.includes('разработк') || text.includes('что делаешь')) {
+            return 'У меня два проекта: 1) Finance Vision Bot (чеки → учёт расходов), 2) AgroControl AI (ферма + аналитика). Посмотри карточки выше — там детали! 🚀';
+        }
+
+        if (text.includes('roadmap') || text.includes('планы') || text.includes('будущ')) {
+            return 'В планах: улучшить OCR для плохого света, сделать мобильный дашборд для аналитики. Загляни в раздел Roadmap! 📅';
+        }
+
+        // 🛠️ ПРО ТЕХНОЛОГИИ
+        if (text.includes('стек') || text.includes('технолог') || text.includes('используешь') || text.includes('язык')) {
+            return 'Использую: Python (основа), SQLite (базы данных), LLM Prompting (AI), API Integration (связки), UI/UX (интерфейсы). 🛠️';
+        }
+
+        if (text.includes('python') || text.includes('пайтон')) {
+            return 'Python — мой основной язык. На нём написаны оба проекта. Быстро, удобно, куча библиотек для AI! 🐍';
+        }
+
+        if (text.includes('sqlite') || text.includes('база') || text.includes('database')) {
+            return 'SQLite — лёгкая база данных. Не требует сервера, хранится в одном файле. Идеально для небольших проектов! 💾';
+        }
+
+        if (text.includes('ai') || text.includes('ии') || text.includes('нейросет')) {
+            return 'AI я использую для автоматизации рутины. Творчество оставляю человеку. Философия: гибридные решения — будущее! 🤖';
+        }
+
+        if (text.includes('llm') || text.includes('prompt') || text.includes('промпт')) {
+            const prompts = [
+                '🎁 Идея: Бот для учёта расходов по фото чеков',
+                '🎁 Идея: AI-дневник с анализом настроения',
+                '🎁 Идея: Генератор идей для контента по теме',
+                '🎁 Идея: Трекер привычек с уведомлениями',
+                '🎁 Идея: Авто-конспекты: загрузил лекцию → получил summary'
+            ];
+            return prompts[Math.floor(Math.random() * prompts.length)];
+        }
+
+        // 🌐 ПРО САЙТ
+        if (text.includes('сайт') || text.includes('портфолио') || text.includes('страниц')) {
+            return 'Этот сайт — моё портфолио AI Journey. Здесь я показываю эксперименты с нейросетями для реальной жизни. 🌐';
+        }
+
+        if (text.includes('telegram') || text.includes('канал') || text.includes('телеграм')) {
+            return 'Telegram-канал: там я публикую прогресс в реальном времени. Ссылка в футере сайта! 📱';
+        }
+
+        if (text.includes('github') || text.includes('код') || text.includes('репозиторий')) {
+            return 'GitHub: весь открытый код проектов там. Профиль: MRMamoru. Заходи, смотри, форкай! 🐙';
+        }
+
+        // 💬 ОБЫЧНЫЕ ФРАЗЫ
+        if (text.includes('привет') || text.includes('здравствуй') || text.includes('хай')) {
+            const hellos = ['Привет! 👋 Чем помочь?', 'Хей! Готов к идеям?', 'Приветствую! Что исследуем сегодня?'];
+            return hellos[Math.floor(Math.random() * hellos.length)];
+        }
+
+        if (text.includes('пока') || text.includes('до свидан')) {
+            const byes = ['До связи! Заходи ещё! 🚀', 'Удачи! Возвращайся за идеями!', 'Пока! Новые промпты ждут!'];
+            return byes[Math.floor(Math.random() * byes.length)];
+        }
+
+        if (text.includes('спасибо')) {
+            const thanks = ['Всегда рад! 😊', 'Обращайся!', 'Твори! 🎨'];
+            return thanks[Math.floor(Math.random() * thanks.length)];
+        }
+
+        if (text.includes('помощь') || text.includes('help') || text.includes('что умеешь')) {
+            return 'Умею: давать идеи ("промпт"), рассказывать про проекты, делиться советами. Попробуй "секрет" для пасхалки! 🎁';
+        }
+
+        if (text.includes('как дела') || text.includes('как жизнь') || text.includes('что нового')) {
+            const statuses = ['Код компилируется! 🤖', 'Учусь новому каждый день!', 'Как у хорошего алгоритма — предсказуемо хорошо!', 'Всё стабильно. А у тебя?'];
+            return statuses[Math.floor(Math.random() * statuses.length)];
+        }
+
+        if (text.includes('скучно') || text.includes('не интерес')) {
+            return 'Напиши "секрет" или "случайная идея" — попробуем развлечь! 🎲';
+        }
+
+        if (text.includes('круто') || text.includes('классно') || text.includes('молодец')) {
+            return 'Спасибо! 😊 Старался! Есть ещё идеи — спрашивай!';
+        }
+
+        // 🎯 ФИНАЛЬНЫЙ FALLBACK
+        const fallbacks = [
+            '🤖 Хм, я пока учусь. Спроси "помощь" или "промпт" для идеи!',
+            '🤔 Интересный вопрос! Попробуй спросить про проекты или технологии.',
+            '🎲 Не уверен, что понял. Но у меня есть идея — напиши "промпт"!',
+            '🌟 Я ещё в разработке. Зато могу дать крутую идею — напиши "идея"!'
+        ];
+        return fallbacks[Math.floor(Math.random() * fallbacks.length)];
+    }
+
+    // CSS анимация
     const style = document.createElement('style');
-    style.textContent = '@keyframes spinBuddy { 100% { transform: rotate(360deg); } }';
+    style.textContent = '@keyframes spinBuddy{100%{transform:rotate(360deg)}}@keyframes msgFade{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:translateY(0)}}';
     document.head.appendChild(style);
 });
 </script>
 <!-- 🤖 END AI BUDDY -->
 </body>
 </html>
+
