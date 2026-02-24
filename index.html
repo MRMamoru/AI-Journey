@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>AI Journey Portfolio</title>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;500;700&family=Fira+Code:wght@400&display=swap" rel="stylesheet">
-    <style>
+    <script type="text/javascript" src="https://gc.kis.v2.scr.kaspersky-labs.com/FD126C42-EBFA-4E12-B309-BB3FDD723AC1/main.js?attr=tprgVR7iuhwAyDQjvNBYaE-2t8z1s0gAls-pfRYFRlmTGCC9o58SoN7QCbbJW5SBH-92tPPC0nfaOEYhkkfeiCFbsLME0KpKOaSk6Ns4O1TVV3ue3LNTvYlp1peSpNPZbq9IuVNDaRwBhhmFrv0YDY0krThdPUUg4IycFTxSId5t5TRQ4VtRl4hfaqEOlKm9R00gq7qB3oWjSzwYI8gz7mhgtKNJjIYUeAgSBydwVqcuSFUKiZbFC_ueByXhxxmeIAZX1DYFL-lxA8EJhH48xVODkkOqMMs1yWN_MOrd-douKt-zDsKFzV9ZhP5she9xCDMF2vpjYASyginmVLt8Exn_TylefOYt0ufjjJm901PoVd0YaadsKH08BbCzQfr3xXpnu21JqLAwK73sL6T8hyEo_fWiZV8m-Qye0aRRj6pcJONnP-c_rp94j_4plVr2RN-NVSwNgV0B4myQ5OuJhKylK02_nkbkHzPJ4K_jkpBMGedNrxrP6zOYJYga6uUEI6F_9V_rc9z1mtNJhfdHHoZTM2lngyB139Q3HcjF3of4VoNp2K-ZrGXcAoylzCrdSxEuzMjQElfPElsN158FepWpGL8Rpbv2rFvkPkMaHwrZmehjVs3FqhZfxuInwr47bPG2PCSlLxi1yxPaoJrY1_pR30Hwk_wvvZu2HlJtCOsbtNejWo_SggIGxtf5qJfgwg_A1YSXRLTYw8CV846I_XsS66B5LwW_yZ0tvPrP9qXjQKSAx0PgWB2_ETQbsSL8vF2Qd0cm3oRS9f4FTRbM-KYoKzof23w5f7e4jz58XEP-LYvVhdnDIgHETu_0ZMt-klTW8IggnQgJEl15jrEGd9YPuBNOtx4rbDfXXCaBFTw" charset="UTF-8"></script><style>
         /* Основные стили и сброс настроек */
         * {
             margin: 0;
@@ -136,7 +136,7 @@
             display: grid;
             grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
             gap: 30px;
-            margin-bottom: 100px;
+            margin-bottom: 80px;
         }
 
         /* Карточки проектов */
@@ -164,6 +164,20 @@
             border-color: rgba(0, 255, 200, 0.3);
             background: rgba(255, 255, 255, 0.05);
             box-shadow: 0 20px 40px rgba(0, 255, 200, 0.1);
+        }
+
+        /* Специальное оформление для Агро-карточки (Травянистый цвет) */
+        .project-card.agro-theme:hover {
+            border-color: rgba(100, 255, 50, 0.4);
+            box-shadow: 0 20px 40px rgba(100, 255, 50, 0.1);
+        }
+        .project-card.agro-theme .spinning-icon {
+            fill: #64ff32; /* Травянистый зеленый */
+        }
+        .project-card.agro-theme .status-active {
+            color: #64ff32;
+            border-color: rgba(100, 255, 50, 0.3);
+            background: rgba(100, 255, 50, 0.1);
         }
 
         /* Иконка */
@@ -255,6 +269,57 @@
             text-transform: uppercase;
         }
 
+        /* Roadmap Section */
+        .roadmap-container {
+            background: rgba(255, 255, 255, 0.02);
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            border-radius: 24px;
+            padding: 40px;
+            margin-bottom: 100px;
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all 0.6s ease;
+        }
+        .roadmap-container.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+        .roadmap-list {
+            list-style: none;
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+        .roadmap-item {
+            display: flex;
+            align-items: flex-start;
+            gap: 15px;
+            font-size: 16px;
+            color: #ccc;
+            padding: 15px;
+            background: rgba(255, 255, 255, 0.01);
+            border-radius: 12px;
+            border-left: 3px solid transparent;
+            transition: all 0.3s ease;
+        }
+        .roadmap-item:hover {
+            background: rgba(255, 255, 255, 0.03);
+            color: #fff;
+        }
+        .roadmap-item.done {
+            border-left-color: #00ffc8;
+        }
+        .roadmap-item.pending {
+            border-left-color: #ffaa00;
+        }
+        .check-icon {
+            font-size: 18px;
+            flex-shrink: 0;
+            margin-top: 2px;
+        }
+        .done .check-icon { color: #00ffc8; }
+        .pending .check-icon { color: #ffaa00; }
+
         /* Кнопки */
         .button {
             display: inline-block;
@@ -289,6 +354,7 @@
             .cursor-glow { display: none; }
             .project-card { padding: 30px; }
             .spinning-icon { width: 30px; height: 30px; top: 25px; right: 25px; }
+            .roadmap-container { padding: 25px; }
         }
     </style>
 </head>
@@ -309,8 +375,8 @@
             <span class="tech-badge">UI/UX</span>
         </div>
 
-        <!-- СЮДА ССЫЛКУ: target="_blank" открывает в новом окне -->
-        <a href="https://t.me/alex_process" target="_blank" rel="noopener noreferrer" class="button magnetic">Связаться со мной</a>
+        <!-- 👇 СЮДА ССЫЛКУ: Замените https://t.me/ВАШ_ЛОГИН на реальный адрес 👇 -->
+        <a href="https://t.me/ВАШ_ЛОГИН" target="_blank" rel="noopener noreferrer" class="button magnetic">Связаться со мной</a>
     </header>
 
     <main class="container">
@@ -332,21 +398,42 @@
                 </article>
 
                 <!-- Проект 2: AgroControl AI -->
-                <article class="project-card">
+                <article class="project-card agro-theme">
                     <svg class="spinning-icon" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
                         <path d="M17,8C8,10 5.9,16.17 3.82,21.34L5.71,22L6.66,19.7C7.14,19.87 7.64,20 8.12,20C13.45,20 17.83,15.62 17.83,10.29C17.83,9.5 17.74,8.73 17.56,8H17M8.27,18C4.53,18 1.5,14.97 1.5,11.24C1.5,11 1.5,10.75 1.54,10.5C2,7.27 4.4,4.5 9,3C16.15,1 19,5 20,9C21,13 18.15,21 8.27,18Z"/>
                     </svg>
                     
                     <span class="status-tag status-active">Active</span>
                     <h3>AgroControl AI</h3>
-                    <p>Цифровая экосистема для малых фермерских хозяйств. Система автоматизирует отчетность по сбору продукции и финансовой эффективности, полностью заменяя ручные журналы учета на аналитический дашборд.</p>
+                    <p>Система контроля для домашней фермы. Внедрил раздельный учет финансов и объемов продукции (ежедневный сбор яиц). Полностью заменяет бумажные журналы аналитическим отчетом в один клик.</p>
                     <div class="project-tags">
                         <span class="tag-small">Python</span>
                         <span class="tag-small">SQLite</span>
-                        <span class="tag-small">Data Analytics</span>
+                        <span class="tag-small">Product Tracking</span>
                     </div>
                 </article>
 
+            </div>
+        </section>
+
+        <!-- Секция Roadmap -->
+        <section id="roadmap">
+            <h2 class="section-title">Roadmap (Планы)</h2>
+            <div class="roadmap-container observe-scroll">
+                <ul class="roadmap-list">
+                    <li class="roadmap-item done">
+                        <span class="check-icon">✅</span>
+                        <span>Добавлен модуль сбора яиц в AgroControl.</span>
+                    </li>
+                    <li class="roadmap-item pending">
+                        <span class="check-icon">⏳</span>
+                        <span>Улучшение OCR-обработки чеков (борьба с плохим освещением).</span>
+                    </li>
+                    <li class="roadmap-item pending">
+                        <span class="check-icon">⏳</span>
+                        <span>Разработка мобильного дашборда для аналитики.</span>
+                    </li>
+                </ul>
             </div>
         </section>
 
@@ -364,11 +451,11 @@
         <h2 style="margin-bottom: 40px; font-size: clamp(24px, 4vw, 36px);">Наблюдайте за прогрессом в прямом эфире</h2>
         <div style="display: flex; gap: 20px; justify-content: center; align-items: center; flex-wrap: wrap;">
             
-            <!-- СЮДА ССЫЛКУ: target="_blank" -->
-            <a href="https://t.me/osvaivayu_ai" target="_blank" rel="noopener noreferrer" class="button magnetic">Telegram канал</a>
+            <!-- 👇 СЮДА ССЫЛКУ: Замените https://t.me/ВАШ_КАНАЛ на ссылку канала 👇 -->
+            <a href="https://t.me/ВАШ_КАНАЛ" target="_blank" rel="noopener noreferrer" class="button magnetic">Telegram канал</a>
             
-            <!-- СЮДА ССЫЛКУ: target="_blank" -->
-            <a href="https://github.com/MRMamoru" target="_blank" rel="noopener noreferrer" class="button magnetic" style="background: rgba(255,255,255,0.05); color: white; border: 1px solid rgba(255,255,255,0.1);">GitHub</a>
+            <!-- 👇 СЮДА ССЫЛКУ: Замените https://github.com/ВАШ_ПРОФИЛЬ на ссылку GitHub 👇 -->
+            <a href="https://github.com/ВАШ_ПРОФИЛЬ" target="_blank" rel="noopener noreferrer" class="button magnetic" style="background: rgba(255,255,255,0.05); color: white; border: 1px solid rgba(255,255,255,0.1);">GitHub</a>
             
         </div>
         <p style="margin-top: 60px; color: #444; font-size: 13px; letter-spacing: 1px;">&copy; 2024 AI JOURNEY PORTFOLIO</p>
@@ -424,8 +511,8 @@
             });
         }, observerOptions);
 
-        document.querySelectorAll(".project-card").forEach(card => {
-            observer.observe(card);
+        document.querySelectorAll(".project-card, .roadmap-container").forEach(el => {
+            observer.observe(el);
         });
 
         const terminalElement = document.getElementById('terminal-vision');
@@ -470,5 +557,190 @@
             typeEffect();
         };
     </script>
+    <!-- 🤖 AI BUDDY FINAL FIX -->
+<div id="ai-buddy" style="position:fixed;width:60px;height:60px;background:linear-gradient(135deg,#00ffc8,#00aaff);border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:30px;cursor:pointer;z-index:9999;box-shadow:0 0 30px rgba(0,255,200,0.6);transition:all 0.3s ease;">🤖</div>
+
+<div id="ai-chat-window" style="display:none;position:fixed;bottom:90px;right:30px;width:350px;height:450px;background:#1a1a1a;border:2px solid #00ffc8;border-radius:20px;overflow:hidden;z-index:9998;box-shadow:0 20px 60px rgba(0,0,0,0.8);flex-direction:column;">
+    <div style="padding:15px;background:linear-gradient(90deg,#00ffc8,#00aaff);color:#000;font-weight:bold;display:flex;justify-content:space-between;align-items:center;flex-shrink:0;">
+        <span>🤖 Промпт</span>
+        <button id="ai-close-btn" style="background:none;border:none;font-size:20px;cursor:pointer;color:#000;">✕</button>
+    </div>
+    <div id="ai-chat-messages" style="flex:1;padding:15px;overflow-y:auto;color:#ccc;font-size:14px;"></div>
+    <div style="padding:12px;border-top:1px solid #333;display:flex;gap:10px;flex-shrink:0;background:#1a1a1a;">
+        <input id="ai-chat-input" type="text" placeholder="Пиши сюда..." style="flex:1;background:#252525;border:1px solid #444;border-radius:8px;padding:10px;color:#fff;outline:none;">
+        <button id="ai-chat-send" style="background:#00ffc8;border:none;border-radius:8px;padding:10px 15px;color:#000;font-weight:bold;cursor:pointer;">➤</button>
+    </div>
+</div>
+
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+    const buddy = document.getElementById('ai-buddy');
+    const chat = document.getElementById('ai-chat-window');
+    const messages = document.getElementById('ai-chat-messages');
+    const input = document.getElementById('ai-chat-input');
+    const sendBtn = document.getElementById('ai-chat-send');
+    const closeBtn = document.getElementById('ai-close-btn');
+    
+    let chatOpen = false;
+    
+    // 🎲 Случайная позиция при старте
+    function setRandomPos() {
+        if(window.innerWidth < 768) return;
+        const x = Math.random() * (window.innerWidth - 100) + 50;
+        const y = Math.random() * (window.innerHeight - 200) + 100;
+        buddy.style.left = x + 'px';
+        buddy.style.top = y + 'px';
+    }
+    setRandomPos();
+    
+    // 🚶 Гуляет каждые 8 секунд
+    setInterval(() => { if(!chatOpen) setRandomPos(); }, 8000);
+    
+    // 🔄 Вращение при наведении (CSS через JS для надежности)
+    buddy.addEventListener('mouseenter', () => {
+        buddy.style.animation = 'spinBuddy 0.8s linear infinite';
+    });
+    buddy.addEventListener('mouseleave', () => {
+        buddy.style.animation = 'none';
+    });
+    
+    // 💬 Клик - полет в угол и открытие
+    buddy.addEventListener('click', () => {
+        if(chatOpen) return;
+        // Летим в угол
+        buddy.style.transition = 'all 0.5s ease';
+        buddy.style.left = (window.innerWidth - 80) + 'px';
+        buddy.style.top = (window.innerHeight - 160) + 'px';
+        
+        setTimeout(() => {
+            chat.style.display = 'flex';
+            chatOpen = true;
+            // Фокус на ввод
+            setTimeout(() => { 
+                input.focus(); 
+                if(messages.children.length === 0) addMsg('bot', 'Привет! Я Промпт 🤖 Напиши "промпт" для идеи!');
+            }, 300);
+        }, 500);
+    });
+    
+    // ❌ Закрыть
+    closeBtn.addEventListener('click', () => {
+        chat.style.display = 'none';
+        chatOpen = false;
+        // Возврат в случайное место
+        buddy.style.transition = 'all 0.5s ease';
+        setRandomPos();
+    });
+    
+    // 💬 Отправка
+    function send() {
+        const text = input.value.trim();
+        if(!text) return;
+        addMsg('user', text);
+        input.value = '';
+        
+        // Имитация ответа
+        setTimeout(() => {
+            const reply = getReply(text.toLowerCase());
+            addMsg('bot', reply);
+        }, 600);
+    }
+    
+    sendBtn.addEventListener('click', send);
+    input.addEventListener('keypress', (e) => { if(e.key === 'Enter') send(); });
+    
+    // 💬 Сообщения
+    function addMsg(who, text) {
+        const div = document.createElement('div');
+        div.style.cssText = 'padding:10px 14px;margin:8px 0;border-radius:12px;max-width:80%;line-height:1.4;';
+        if(who === 'bot') {
+            div.style.background = '#252525';
+            div.style.color = '#00ffc8';
+            div.style.alignSelf = 'flex-start';
+        } else {
+            div.style.background = '#00ffc8';
+            div.style.color = '#000';
+            div.style.alignSelf = 'flex-end';
+            div.style.marginLeft = 'auto';
+        }
+        div.textContent = text;
+        messages.appendChild(div);
+        messages.scrollTop = messages.scrollHeight;
+    }
+    
+  async function getReply(text) {
+    const lower = text.toLowerCase();
+    
+    // 🔑 ВСТАВЬ СЮДА СВОЙ КЛЮЧ (если хочешь попробовать API)
+    const API_KEY = 'gsk_ТВОЙ_КЛЮЧ_ЗДЕСЬ'; 
+    
+    // 🎁 Локальные ответы (работают всегда)
+    if (lower.includes('промпт') || lower.includes('идея')) {
+        const prompts = [
+            "Бот для учёта расходов по фото чеков",
+            "AI-дневник с анализом настроения",
+            "Генератор идей для контента по теме",
+            "Трекер привычек с уведомлениями",
+            "Авто-конспекты: загрузил лекцию → получил краткий summary"
+        ];
+        return '🎁 Идея: ' + prompts[Math.floor(Math.random() * prompts.length)];
+    }
+    if (lower.includes('привет')) return 'Привет! 👋 Чем помочь?';
+    if (lower.includes('пока')) return 'До связи! Заходи ещё! 🚀';
+    if (lower.includes('помощь')) return 'Спроси: "промпт", "идея", "проекты" или просто поболтаем!';
+    if (lower.includes('проекты')) return 'Посмотри карточки выше: Finance Vision Bot и AgroControl AI — там детали!';
+    if (lower.includes('кто ты')) return 'Я Промпт — AI-помощник этого сайта. Люблю давать идеи! 🤖';
+    if (lower.includes('как дела')) {
+        const answers = ['Код компилируется! 🤖', 'Учусь новому каждый день!', 'Как у хорошего алгоритма — предсказуемо хорошо!'];
+        return answers[Math.floor(Math.random() * answers.length)];
+    }
+    
+    // 🤖 Пытаемся вызвать Groq API (если ключ вставлен)
+    if (API_KEY && API_KEY !== 'gsk_ТВОЙ_КЛЮЧ_ЗДЕСЬ') {
+        try {
+            const response = await fetch('https://api.groq.com/openai/v1/chat/completions', {
+                method: 'POST',
+                headers: {
+                    'Authorization': `Bearer ${API_KEY}`,
+                    'Content-Type': 'application/json'
+                },
+                body: JSON.stringify({
+                    model: 'llama3-8b-8192',
+                    messages: [
+                        { role: 'system', content: 'Ты Промпт — AI-помощник сайта-портфолио. Отвечай кратко (1-2 предложения), дружелюбно, на русском.' },
+                        { role: 'user', content: text }
+                    ],
+                    max_tokens: 100
+                })
+            });
+            
+            if (!response.ok) {
+                if (response.status === 403 || response.status === 429) {
+                    // API недоступен — fallback на локальный ответ
+                    return '🌐 AI временно недоступен. Но я ещё здесь! Спроси "промпт" для идеи 🎲';
+                }
+                throw new Error('API error');
+            }
+            
+            const data = await response.json();
+            return data.choices[0].message.content;
+            
+        } catch (e) {
+            console.log('Groq API failed, using local response');
+            // Fallback: локальный ответ
+        }
+    }
+    
+    // Ответ по умолчанию (если ничего не подошло)
+    return 'Интересно! Спроси "промпт" для идеи 🎲';
+}
+    
+    // Добавляем CSS анимацию в head
+    const style = document.createElement('style');
+    style.textContent = '@keyframes spinBuddy { 100% { transform: rotate(360deg); } }';
+    document.head.appendChild(style);
+});
+</script>
+<!-- 🤖 END AI BUDDY -->
 </body>
 </html>
